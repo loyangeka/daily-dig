@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Daily Dig</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="app">
+    <header>
+      <div class="brand"><span class="pick">⛏️</span> DAILY&nbsp;DIG</div>
+      <div class="meta">
+        <span id="dateLabel">—</span>
+        <span class="dot">•</span>
+        <span>new map in <b id="countdown">--:--:--</b></span>
+        <span class="dot">•</span>
+        <span id="streak">🔥 0 day streak</span>
+      </div>
+      <p class="howto">Tap a tile to dig. The number on a dug tile = steps away from the chest. 8 digs — spend them wisely.</p>
+    </header>
+
+    <section id="statusbar">
+      <div class="stat">
+        <label>Digs left</label>
+        <div id="pips" aria-label="digs left"></div>
+      </div>
+      <div class="stat score">
+        <label>Score</label>
+        <div id="score">0</div>
+      </div>
+      <div class="stat">
+        <label>Digging today</label>
+        <div id="players">0 players</div>
+      </div>
+    </section>
+
+    <section id="grid" aria-label="dig map"></section>
+    <div id="toast" role="status"></div>
+
+    <section id="endcard" hidden>
+      <h2 id="endTitle">⏰ Out of digs!</h2>
+      <p id="endLine"></p>
+      <div class="endstats">
+        <div><label>Final score</label><b id="endScore">0</b></div>
+        <div><label>Rank today</label><b id="endRank">—</b></div>
+        <div><label>Streak</label><b id="endStreak">—</b></div>
+      </div>
+      <div class="endactions">
+        <button id="btnHeat" class="btn">🌡️ Community heatmap</button>
+        <button id="btnMap" class="btn">🗺️ Reveal the map</button>
+        <button id="btnCopy" class="btn primary">📋 Copy my result</button>
+      </div>
+      <p class="nextmap">A fresh map drops at 00:00 UTC. Come back tomorrow to keep the streak alive.</p>
+    </section>
+
+    <section id="board">
+      <h3>🏆 Today's leaderboard</h3>
+      <ol id="leaders"></ol>
+      <p id="myrank"></p>
+    </section>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
