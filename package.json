@@ -1,0 +1,28 @@
+{
+  "author": "Eka Loyang",
+  "dependencies": {
+    "@devvit/start": "0.15.6",
+    "@devvit/web": "0.15.6",
+    "@hono/node-server": "^2.1.11",
+    "hono": "^4.13.23"
+  },
+  "description": "Daily Dig — a fresh treasure map every day. 8 digs, one chest, and a community heatmap of everyone's digs.",
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "devvit": "0.15.6",
+    "puppeteer-core": "^23.11.1",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.0"
+  },
+  "license": "BSD-3-Clause",
+  "name": "dailydig-hunt",
+  "private": true,
+  "scripts": {
+    "dev:local": "tsc -p tsconfig.build.json && node tools/local-server.mjs",
+    "test": "tsc -p tsconfig.build.json && node tools/test-core.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "build": "vite build"
+  },
+  "version": "0.0.0",
+  "type": "module"
+}
