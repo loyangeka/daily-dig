@@ -107,6 +107,31 @@ function burst(el, colors, n = 9, power = 46) {
   }
 }
 
+function floatScore(el, text, bad = false) {
+  const rect = el.getBoundingClientRect();
+  const host = el.offsetParent || document.body;
+  const hostRect = host.getBoundingClientRect();
+  const s = document.createElement('span');
+  s.className = `floatscore${bad ? ' bad' : ''}`;
+  s.textContent = text;
+  s.style.left = `${rect.left - hostRect.left + rect.width / 2}px`;
+  s.style.top = `${rect.top - hostRect.top + rect.height / 2}px`;
+  host.appendChild(s);
+  s.animate(
+    [
+      { transform: 'translate(-50%,-50%) scale(.8)', opacity: 0 },
+      { transform: 'translate(-50%,-90%) scale(1.12)', opacity: 1, offset: 0.25 },
+      { transform: 'translate(-50%,-190%) scale(1)', opacity: 0 },
+    ],
+    { duration: 950, easing: 'cubic-bezier(.2,.7,.3,1)' },
+  ).onfinish = () => s.remove();
+}
+
+function trapFlash() {
+  const f = $('flash');
+  if (f) f.animate([{ opacity: 0 }, { opacity: 1, offset: 0.15 }, { opacity: 0 }], { duration: 480, easing: 'ease-out' });
+}
+
 function confetti(host) {
   const colors = ['#f5b942', '#ffd97a', '#7bc950', '#38bdf8', '#f3e9d2'];
   const rect = host.getBoundingClientRect();
@@ -268,6 +293,7 @@ function toast(msg, kind) {
 
 async function dig(cell, btn) {
   sfx.unlock();
+  sfx.dig();
   btn.disabled = true;
   try {
     const result = await api('/api/dig', { cell });
@@ -296,9 +322,9 @@ async function dig(cell, btn) {
     const tile = gridEl.children[cell];
     if (tile) {
       if (d.content === 'empty') burst(tile, ['#8a5a30', '#6b4a2c', '#a06a38'], 7, 34);
-      else if (d.content === 'gem') burst(tile, ['#9be7ff', '#38bdf8', '#ffffff'], 10, 44);
-      else if (d.content === 'gold' || d.content === 'chest') burst(tile, ['#f5b942', '#ffd97a', '#fff3d6'], 11, 48);
-      else if (d.content === 'trap') burst(tile, ['#e4572e', '#ffb03a', '#4a4a52'], 10, 52);
+      else if (d.content === 'gem') { burst(tile, ['#9be7ff', '#38bdf8', '#ffffff'], 10, 44); floatScore(tile, `+${d.points}`); }
+      else if (d.content === 'gold' || d.content === 'chest') { burst(tile, ['#f5b942', '#ffd97a', '#fff3d6'], 11, 48); floatScore(tile, `+${d.points}`); }
+      else if (d.content === 'trap') { burst(tile, ['#e4572e', '#ffb03a', '#4a4a52'], 10, 52); floatScore(tile, `−${Math.abs(d.points)}`, true); trapFlash(); }
     }
   } catch (err) {
     toast('That dig did not count — try again.', 'bad');
